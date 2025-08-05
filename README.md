@@ -1,2 +1,2 @@
-# calendario-semanal-personalizavel
-Calendário Semanal Personalizável.
+# Calendário Semanal Personalizável
+Calendário Semanal personalizável, onde é possível adicionar informações customizáveis.
