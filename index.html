@@ -78,7 +78,7 @@
         }
 
         .time-slot {
-            height: 60px;
+            height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -128,12 +128,12 @@
         }
 
         .day-events {
-            height: calc(11 * 60px); 
+            height: calc(11 * 40px); 
             position: relative;
         }
 
         .event-slot {
-            height: 60px;
+            height: 40px;
             border-bottom: 1px solid var(--border-color);
             position: relative;
         }
@@ -260,7 +260,7 @@
             const weekdays = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'];
             const today = new Date().getDay();
             const startHour = 7;
-            const hourHeight = 60;
+            const hourHeight = 40;
             
             const activities = [
                 { day: 'Terça', title: 'Presencial', info: 'Trabalho Presencial.', hora: '12h30 - 17h', local: 'Escritório de Processos', start: 12.5, end: 17 },
