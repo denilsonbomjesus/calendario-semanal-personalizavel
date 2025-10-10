@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --primary-color: #4a90e2;
+    --secondary-color: #f6f8fa;
+    --text-color: #333;
+    --border-color: #e0e0e0;
+    --hover-color: #f0f4f8;
+    --current-day-bg: #e6f3ff;
+    --event-bg: #d9e5f3;
+    --event-border: #4a90e2;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.calendar-container {
+    position: relative; /* Necessário para o posicionamento do tooltip global */
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 1200px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 12px 12px 0 0;
+}
+
+.calendar-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.calendar-grid {
+    display: flex;
+    position: relative;
+}
+
+.time-column {
+    width: 80px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border-color);
+    background-color: #fbfbfb;
+    padding-top: 10px;
+}
+
+.time-header-spacer {
+    height: 45px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.time-slot {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: #888;
+    position: relative;
+    transform: translateY(-50%);
+}
+
+.days-container {
+    flex-grow: 1;
+    overflow-x: auto; /* Este é o elemento que estava cortando o tooltip */
+    display: flex;
+}
+
+.day-column {
+    flex: 1 1 20%;
+    min-width: 150px;
+    border-right: 1px solid var(--border-color);
+    position: relative;
+}
+
+.day-column:last-child {
+    border-right: none;
+}
+
+.day-header {
+    text-align: center;
+    padding: 15px 0;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    z-index: 10;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.day-header.today {
+    color: var(--primary-color);
+    background-color: var(--current-day-bg);
+}
+
+.day-events {
+    height: calc(11 * 40px); 
+    position: relative;
+}
+
+.event-slot {
+    height: 40px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.event {
+    position: absolute;
+    background-color: var(--event-bg);
+    border-left: 3px solid var(--event-border);
+    padding: 5px 10px;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    z-index: 5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden; /* Overflow pode voltar aqui, pois o tooltip não é mais filho */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    width: 100%;
+    left: 0;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+.event-title {
+    font-weight: 600;
+}
+
+/* --- ESTILOS DO TOOLTIP GLOBAL --- */
+#global-tooltip {
+    position: fixed; /* Posição em relação à janela para escapar de qualquer contêiner */
+    background-color: #333;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: normal;
+    width: max-content;
+    max-width: 200px;
+    text-align: left;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s;
+}
+
+#global-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+.current-time-line {
+    position: absolute;
+    background-color: #d63031;
+    height: 2px;
+    width: calc(100% + 5px);
+    left: -5px;
+    z-index: 20;
+}
+
+.current-time-line::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    background-color: #d63031;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 5px rgba(214, 48, 49, 0.7);
+}
+
+@media (max-width: 768px) {
+    .calendar-header { padding: 15px; }
+    .calendar-header h2 { font-size: 1.2rem; }
+    .days-container { overflow-x: scroll; scroll-snap-type: x mandatory; }
+    .day-column { min-width: 200px; scroll-snap-align: start; }
+}
